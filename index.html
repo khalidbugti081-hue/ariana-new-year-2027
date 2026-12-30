@@ -1,0 +1,591 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1d">
+<title>For My Dear Sister Ariana ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, #263d67, #101b35 40%, #080d1d 85%);
+  color: white;
+  font-family: Georgia, serif;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+#stars, #fireworks {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#stars { z-index: 0; }
+#fireworks { z-index: 5; }
+
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: auto;
+  padding: 55px 18px;
+}
+
+.gold {
+  color: #f4d69a;
+  text-shadow: 0 0 18px #e4b96755;
+}
+
+.eyebrow {
+  font: 11px system-ui;
+  letter-spacing: 4px;
+  color: #d9c69f;
+}
+
+h1 {
+  font-size: clamp(42px, 10vw, 76px);
+  font-weight: normal;
+  line-height: 1.1;
+  margin: 25px 0;
+  animation: glow 3s infinite alternate;
+}
+
+@keyframes glow {
+  to {
+    text-shadow: 0 0 15px #f4d69a,
+                 0 0 40px #d6a34d;
+  }
+}
+
+p {
+  line-height: 1.9;
+  color: #dce1ed;
+}
+
+button {
+  background: linear-gradient(135deg, #ffe8b6, #bd8c49);
+  color: #17213a;
+  border: 1px solid #f5dca9;
+  border-radius: 40px;
+  padding: 14px 22px;
+  margin: 9px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.secondary {
+  background: #15213b;
+  color: #f4d69a;
+}
+
+.panel {
+  margin: 32px 0;
+  padding: 30px 22px;
+  border: 1px solid #a88a59;
+  border-radius: 20px;
+  background: rgba(15,25,48,.85);
+  box-shadow: 0 18px 60px #0004;
+}
+
+.panel h2 {
+  font-size: 30px;
+  font-weight: normal;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 25px 0;
+}
+
+.unit {
+  min-width: 68px;
+  padding: 13px 8px;
+  border: 1px solid #a98b5b;
+  border-radius: 13px;
+  background: #0a1429;
+}
+
+.unit strong {
+  display: block;
+  font: 27px system-ui;
+  color: #f4d69a;
+}
+
+.unit small {
+  font: 10px system-ui;
+  letter-spacing: 1px;
+  color: #c4cada;
+}
+
+.letter {
+  display: none;
+  text-align: left;
+  color: #e7e9f0;
+  font-size: 16px;
+  line-height: 2;
+  animation: appear 1s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.signature {
+  text-align: center;
+  color: #f4d69a;
+}
+
+#finalMessage {
+  display: none;
+  color: #f4d69a;
+  line-height: 2;
+  font-size: 19px;
+}
+
+footer {
+  color: #aeb8cc;
+  font: 12px/1.8 system-ui;
+  padding: 25px 0;
+}
+
+@media(max-width:420px) {
+  main { padding: 40px 14px; }
+  .panel { padding: 24px 17px; }
+  .letter { font-size: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+<canvas id="fireworks"></canvas>
+
+<main>
+
+<div class="eyebrow">
+A LITTLE SURPRISE FROM MY HEART
+</div>
+
+<h1>
+For My Dear<br>
+<span class="gold">Sister Ariana ❤️</span>
+</h1>
+
+<p>
+Some people make life warmer.<br>
+Some people become family in the most beautiful way.
+</p>
+
+<button onclick="openLetter()">
+✨ Open Your Surprise
+</button>
+
+<button class="secondary" id="musicButton" onclick="toggleMusic()">
+♫ Play Soft Music
+</button>
+
+<section class="panel">
+
+<div class="eyebrow">A NEW CHAPTER BEGINS</div>
+
+<h2 class="gold">Welcome, 2027 ✨</h2>
+
+<p>
+May the year ahead bring beautiful memories
+and new reasons to smile.
+</p>
+
+<div class="countdown">
+  <div class="unit">
+    <strong id="days">00</strong>
+    <small>DAYS</small>
+  </div>
+  <div class="unit">
+    <strong id="hours">00</strong>
+    <small>HOURS</small>
+  </div>
+  <div class="unit">
+    <strong id="minutes">00</strong>
+    <small>MINUTES</small>
+  </div>
+  <div class="unit">
+    <strong id="seconds">00</strong>
+    <small>SECONDS</small>
+  </div>
+</div>
+
+<p id="timerText">
+Counting down to a beautiful new beginning...
+</p>
+
+</section>
+
+<section class="panel" id="letterPanel">
+
+<div class="eyebrow">WORDS I WANT YOU TO KEEP</div>
+
+<h2 class="gold">A Letter From My Heart 💌</h2>
+
+<div class="letter" id="letter">
+
+<p>Happy New Year my sister. May your coming year be wonderful. May you be blessed with wonderful memories and everything else your heart desires; may all your dreams come true. This year has been the best for me. You were there, and that is my fondest memory-the best memory of all! I didn't fall for you because I needed a relationship. I fell for you because for the first time, in such a long time, I felt true love, at peace, like I was home. I fell for your smile, The way you made my heart smile and the way you make me feel wanted always. I feel truly blessed to have found a sister like you, along with little brother and another little sister-in short, I have found a complete family. I always used to pray to God that my family would love me, but He gave me something even greater. He gave me a new family. I know I'm not perfect; I overthink things, and I also feel a sense of apprehension. And I promise you. I will never hurt you, nor will I ever make you sad. I give you my word: I will never leave you. I will try my absolute best. I hope that even 2027. we will still be the same and will never leave each other.</p>
+
+<p class="signature">
+We will remain together. ❤️
+</p>
+
+<p class="signature">
+With love,<br>
+Your brother ❤️
+</p>
+
+</div>
+
+<button id="readButton" onclick="revealLetter()">
+Read My Letter 💌
+</button>
+
+</section>
+
+<section class="panel">
+
+<div class="eyebrow">ONE LAST LITTLE SURPRISE</div>
+
+<h2 class="gold">A Wish For You ✨</h2>
+
+<p>
+May your days be gentle, your dreams grow closer,
+and your heart always find reasons to smile.
+</p>
+
+<button onclick="finalSurprise()">
+Open Your Final Surprise ❤️
+</button>
+
+<p id="finalMessage">
+Ariana, thank you for being part of my life
+and my family.<br>
+Here's to more memories, more laughter,
+and another year together. ❤️<br><br>
+<strong>We will remain together.</strong>
+</p>
+
+</section>
+
+<footer>
+Created with love, especially for Ariana. ❤️<br>
+A new year. New memories. Beautiful beginnings.
+</footer>
+
+</main>
+
+<script>
+
+// ===================================
+// ANIMATED STARRY NIGHT SKY
+// ===================================
+
+const sky = document.getElementById("stars");
+const ctx = sky.getContext("2d");
+
+let stars = [];
+
+function resizeSky() {
+  sky.width = innerWidth;
+  sky.height = innerHeight;
+
+  stars = Array.from({length: 150}, () => ({
+    x: Math.random() * sky.width,
+    y: Math.random() * sky.height,
+    radius: Math.random() * 1.5 + 0.3,
+    phase: Math.random() * 6
+  }));
+}
+
+resizeSky();
+window.addEventListener("resize", resizeSky);
+
+function animateStars() {
+  ctx.clearRect(0, 0, sky.width, sky.height);
+
+  stars.forEach(star => {
+    star.phase += 0.025;
+
+    ctx.globalAlpha =
+      0.3 + Math.abs(Math.sin(star.phase)) * 0.7;
+
+    ctx.fillStyle = "#ffe7b5";
+
+    ctx.beginPath();
+    ctx.arc(
+      star.x,
+      star.y,
+      star.radius,
+      0,
+      Math.PI * 2
+    );
+
+    ctx.fill();
+  });
+
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(animateStars);
+}
+
+animateStars();
+
+// ===================================
+// NEW YEAR COUNTDOWN
+// ===================================
+
+function updateCountdown() {
+
+  const target = new Date(
+    "2027-01-01T00:00:00+05:00"
+  ).getTime();
+
+  let difference = target - Date.now();
+
+  if (difference <= 0) {
+
+    document.getElementById("timerText").textContent =
+      "Happy New Year 2027, Ariana! 🎆";
+
+    ["days","hours","minutes","seconds"].forEach(id => {
+      document.getElementById(id).textContent = "00";
+    });
+
+    return;
+  }
+
+  const values = [
+    Math.floor(difference / 86400000),
+    Math.floor(difference / 3600000) % 24,
+    Math.floor(difference / 60000) % 60,
+    Math.floor(difference / 1000) % 60
+  ];
+
+  ["days","hours","minutes","seconds"].forEach((id,i) => {
+    document.getElementById(id).textContent =
+      String(values[i]).padStart(2,"0");
+  });
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// ===================================
+// LETTER REVEAL
+// ===================================
+
+function revealLetter() {
+
+  document.getElementById("letter").style.display = "block";
+
+  document.getElementById("readButton").style.display = "none";
+
+  celebration();
+}
+
+function openLetter() {
+
+  revealLetter();
+
+  document.getElementById("letterPanel")
+    .scrollIntoView({behavior:"smooth"});
+}
+
+// ===================================
+// CINEMATIC FIREWORKS
+// ===================================
+
+const fireCanvas = document.getElementById("fireworks");
+const fireCtx = fireCanvas.getContext("2d");
+
+let particles = [];
+
+function resizeFireworks() {
+  fireCanvas.width = innerWidth;
+  fireCanvas.height = innerHeight;
+}
+
+resizeFireworks();
+window.addEventListener("resize", resizeFireworks);
+
+function burst(x,y) {
+
+  for(let i = 0; i < 90; i++) {
+
+    const angle = Math.random() * Math.PI * 2;
+    const speed = Math.random() * 5 + 1;
+
+    particles.push({
+      x:x,
+      y:y,
+      vx:Math.cos(angle) * speed,
+      vy:Math.sin(angle) * speed,
+      life:1,
+      size:Math.random() * 2 + 1
+    });
+  }
+}
+
+function celebration() {
+
+  for(let i = 0; i < 5; i++) {
+
+    setTimeout(() => {
+
+      burst(
+        Math.random() * fireCanvas.width,
+        Math.random() * fireCanvas.height * 0.55
+      );
+
+    }, i * 300);
+  }
+}
+
+function animateFireworks() {
+
+  fireCtx.clearRect(
+    0,0,fireCanvas.width,fireCanvas.height
+  );
+
+  particles = particles.filter(p => p.life > 0);
+
+  particles.forEach(p => {
+
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.025;
+    p.life -= 0.012;
+
+    fireCtx.globalAlpha = Math.max(0,p.life);
+    fireCtx.fillStyle = "#f9d68d";
+
+    fireCtx.beginPath();
+    fireCtx.arc(p.x,p.y,p.size,0,Math.PI*2);
+    fireCtx.fill();
+  });
+
+  fireCtx.globalAlpha = 1;
+
+  requestAnimationFrame(animateFireworks);
+}
+
+animateFireworks();
+
+// ===================================
+// FINAL SECRET MESSAGE
+// ===================================
+
+function finalSurprise() {
+
+  document.getElementById("finalMessage").style.display =
+    "block";
+
+  celebration();
+}
+
+// ===================================
+// SOFT ORIGINAL BACKGROUND MUSIC
+// ===================================
+
+let audio = null;
+let playing = false;
+let musicTimer = null;
+let noteIndex = 0;
+
+const melody = [
+  261.63,329.63,392.00,329.63,
+  293.66,349.23,440.00,349.23
+];
+
+function playNote() {
+
+  if(!playing || !audio) return;
+
+  const oscillator = audio.createOscillator();
+  const gain = audio.createGain();
+
+  oscillator.type = "sine";
+
+  oscillator.frequency.value =
+    melody[noteIndex++ % melody.length];
+
+  gain.gain.setValueAtTime(
+    0.0001,
+    audio.currentTime
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+    0.025,
+    audio.currentTime + 0.35
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+    0.0001,
+    audio.currentTime + 1.8
+  );
+
+  oscillator.connect(gain);
+  gain.connect(audio.destination);
+
+  oscillator.start();
+  oscillator.stop(audio.currentTime + 1.9);
+}
+
+async function toggleMusic() {
+
+  const AudioContextClass =
+    window.AudioContext || window.webkitAudioContext;
+
+  if(!AudioContextClass) return;
+
+  if(!audio) {
+    audio = new AudioContextClass();
+  }
+
+  if(audio.state === "suspended") {
+    await audio.resume();
+  }
+
+  const button = document.getElementById("musicButton");
+
+  if(playing) {
+
+    playing = false;
+    clearInterval(musicTimer);
+
+    button.textContent = "♫ Play Soft Music";
+
+  } else {
+
+    playing = true;
+
+    playNote();
+
+    musicTimer = setInterval(playNote,1150);
+
+    button.textContent = "♫ Pause Music";
+  }
+}
+
+</script>
+
+</body>
+</html>
